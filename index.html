@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ShoeHub - Online Shoe Store</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <nav class="container">
+        <div class="brand">ShoeHub</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#checkout">Checkout</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="cart" id="cart-button" role="button" aria-label="Open cart">
+            🛒 Cart: <span id="cart-count">0</span>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <h1>Step Into Style</h1>
+        <p>Premium Quality Shoes For Every Occasion</p>
+        <a href="#products"><button>Shop Now</button></a>
+    </div>
+</section>
+
+<section id="products" class="container">
+    <h2>Featured Shoes</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Running Shoe" />
+            <h3>Running Shoe</h3>
+            <p>KSh 4,500</p>
+            <button onclick="addToCart(this.closest('.product-card'))">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f" alt="Sneaker" />
+            <h3>Sneaker</h3>
+            <p>KSh 5,000</p>
+            <button onclick="addToCart(this.closest('.product-card'))">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="Sports Shoe" />
+            <h3>Sports Shoe</h3>
+            <p>KSh 6,000</p>
+            <button onclick="addToCart(this.closest('.product-card'))">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77" alt="Casual Shoe" />
+            <h3>Casual Shoe</h3>
+            <p>KSh 3,500</p>
+            <button onclick="addToCart(this.closest('.product-card'))">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Cart Drawer -->
+<div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <button class="close-cart" aria-label="Close cart">&times;</button>
+    <h3>Your Cart</h3>
+    <ul id="cart-items" class="cart-items"></ul>
+
+    <div class="cart-footer">
+        <div class="cart-totals">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">KSh 0</strong>
+        </div>
+
+        <div class="cart-actions">
+            <button id="checkout-button" class="button">Go to Checkout</button>
+            <button id="clear-cart" class="button secondary">Clear Cart</button>
+        </div>
+    </div>
+</div>
+<div id="cart-backdrop" class="cart-backdrop hidden"></div>
+
+<!-- Checkout -->
+<section class="checkout container" id="checkout">
+    <h2>Checkout</h2>
+
+    <div class="order-summary" id="checkout-summary">
+        <h3>Your Order</h3>
+        <ul id="checkout-items" style="list-style:none;padding:0;margin:0 0 12px 0;"></ul>
+
+        <div class="row">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal">KSh 0</span>
+        </div>
+
+        <hr>
+
+        <h4>Shipping Method</h4>
+        <label><input type="radio" name="shipping" value="300" data-label="Nairobi Delivery"> Nairobi Delivery - KSh 300</label><br>
+        <label><input type="radio" name="shipping" value="600" data-label="Outside Nairobi"> Outside Nairobi - KSh 600</label><br>
+        <label><input type="radio" name="shipping" value="0" data-label="Store Pickup" checked> Store Pickup - Free</label>
+
+        <hr>
+
+        <div class="row total">
+            <span>Total</span>
+            <span id="checkout-total">KSh 0</span>
+        </div>
+
+        <hr>
+
+        <h4>Billing Information</h4>
+        <input id="billing-name" type="text" placeholder="Full Name">
+        <input id="billing-email" type="email" placeholder="Email Address">
+        <input id="billing-phone" type="tel" placeholder="Phone Number">
+        <input id="billing-address" type="text" placeholder="Delivery Address">
+
+        <hr>
+
+        <h4>Select Payment Method</h4>
+        <label><input type="radio" name="payment" value="mpesa" checked> M-Pesa</label><br>
+        <label><input type="radio" name="payment" value="card"> Debit / Credit Card</label><br>
+        <label><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+
+        <div id="mpesa-box" style="margin-top:12px;">
+            <input id="mpesa-number" type="tel" placeholder="Enter M-Pesa Number">
+            <button onclick="payMpesa()">Pay with M-Pesa</button>
+        </div>
+
+        <div class="card-box" style="display:none;margin-top:12px;">
+            <input id="card-name" type="text" placeholder="Card Holder Name">
+            <input id="card-number" type="text" placeholder="Card Number">
+            <input id="card-exp" type="text" placeholder="MM/YY">
+            <input id="card-cvv" type="text" placeholder="CVV">
+        </div>
+
+        <button class="place-order" onclick="placeOrder()">Place Order</button>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <form id="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <textarea name="message" rows="4" placeholder="Message"></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<!-- Features -->
+<section id="features" class="container">
+    <h2>Features</h2>
+    <ul class="features-grid">
+        <li class="feature-item">Secure SSL payments</li>
+        <li class="feature-item">M-Pesa integration</li>
+        <li class="feature-item">Debit / Credit card payments</li>
+        <li class="feature-item">Cash on Delivery</li>
+        <li class="feature-item">Fast delivery (same-day in Nairobi)</li>
+        <li class="feature-item">Nationwide shipping</li>
+        <li class="feature-item">Free store pickup</li>
+        <li class="feature-item">Order tracking & notifications</li>
+        <li class="feature-item">Wishlist / saved items</li>
+        <li class="feature-item">Product reviews & ratings</li>
+        <li class="feature-item">Detailed size guide</li>
+        <li class="feature-item">High-resolution product images</li>
+        <li class="feature-item">Related product recommendations</li>
+        <li class="feature-item">Promotions & discount codes</li>
+        <li class="feature-item">Loyalty rewards program</li>
+        <li class="feature-item">Easy 30-day returns</li>
+        <li class="feature-item">Clear refund policy</li>
+        <li class="feature-item">Real-time inventory status</li>
+        <li class="feature-item">Low-stock alerts</li>
+        <li class="feature-item">Guest checkout option</li>
+        <li class="feature-item">Save multiple shipping addresses</li>
+        <li class="feature-item">Order history & invoices</li>
+        <li class="feature-item">Saved carts / resume checkout</li>
+        <li class="feature-item">Gift wrapping & messages</li>
+        <li class="feature-item">Accessible & responsive UI</li>
+        <li class="feature-item">Mobile-first design</li>
+        <li class="feature-item">Multilingual support (planned)</li>
+        <li class="feature-item">24/7 help center / FAQ</li>
+        <li class="feature-item">Live chat support (business hours)</li>
+        <li class="feature-item">Secure account management</li>
+    </ul>
+</section>
+
+<footer class="container">
+    <div class="footer-content">
+        <h3>ShoeHub</h3>
+        <p>Quality Shoes. Affordable Prices.</p>
+        <p>📞 +254 700 123 456</p>
+        <p>📧 info@shoehub.com</p>
+        <p>Nairobi, Kenya</p>
+        <hr>
+        <p>© 2026 ShoeHub. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+/* small checkout integration: populate summary and compute totals */
+(function () {
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem('shoehub_cart') || '[]'); } catch { return []; }
+    }
+
+    function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+    function renderCheckout() {
+        const itemsEl = document.getElementById('checkout-items');
+        const subtotalEl = document.getElementById('checkout-subtotal');
+        const totalEl = document.getElementById('checkout-total');
+        if (!itemsEl || !subtotalEl || !totalEl) return;
+
+        const cart = getCart();
+        itemsEl.innerHTML = '';
+        let subtotal = 0;
+        if (cart.length === 0) {
+            itemsEl.innerHTML = '<li>Your cart is empty.</li>';
+        } else {
+            cart.forEach(i => {
+                const li = document.createElement('li');
+                li.style.display = 'flex';
+                li.style.justifyContent = 'space-between';
+                li.style.padding = '6px 0';
+                li.innerHTML = `<span>${i.name} × ${i.qty}</span><span>KSh ${numberWithCommas(i.price * i.qty)}</span>`;
+                itemsEl.appendChild(li);
+                subtotal += i.price * i.qty;
+            });
+        }
+        subtotalEl.textContent = `KSh ${numberWithCommas(subtotal)}`;
+        const shipping = Number(document.querySelector('input[name="shipping"]:checked')?.value || 0);
+        totalEl.textContent = `KSh ${numberWithCommas(subtotal + shipping)}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // update checkout when shipping changes
+        document.querySelectorAll('input[name="shipping"]').forEach(r => {
+            r.addEventListener('change', renderCheckout);
+        });
+
+        // show/hide payment boxes
+        function updatePaymentBoxes() {
+            const method = document.querySelector('input[name="payment"]:checked')?.value;
+            document.getElementById('mpesa-box').style.display = method === 'mpesa' ? '' : 'none';
+            document.querySelector('.card-box').style.display = method === 'card' ? '' : 'none';
+        }
+        document.querySelectorAll('input[name="payment"]').forEach(r => r.addEventListener('change', updatePaymentBoxes));
+        updatePaymentBoxes();
+
+        // re-render on load and when cart changes (cart script updates localStorage)
+        renderCheckout();
+        window.addEventListener('storage', renderCheckout);
+
+        // contact form basic handler
+        const contactForm = document.getElementById('contact-form');
+        contactForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thanks — we received your message.');
+            contactForm.reset();
+        });
+    });
+
+    // expose a hook script.js can call after cart updates
+    window.renderCheckout = renderCheckout;
+})();
+</script>
+</body>
+</html>
